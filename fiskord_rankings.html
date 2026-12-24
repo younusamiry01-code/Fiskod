@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ps" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فِسکورد | قطعه قطعه • حکم حکم</title>
+<style>
+:root{--bg:#0b1020;--card:#171e33;--gold:#f6c86b;--mint:#63e6be;--red:#ff6b82;--text:#f4f6ff;--muted:#aab4ce}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#283452,#0b1020 65%);color:var(--text);font-family:Tahoma,Arial,sans-serif;padding:14px}
+main{max-width:850px;margin:auto}header{text-align:center;padding:24px 8px}header .symbol{font-size:35px;color:#151a2a;background:linear-gradient(140deg,#ffe39a,#c28b32);display:inline-grid;place-items:center;width:65px;height:65px;border-radius:22px}h1{margin:12px 0 7px;font-size:29px}header p{color:var(--muted);margin:0}
+.tabs{display:flex;gap:8px;margin:0 0 14px}.tab{flex:1;background:#222b46;color:#dce4ff;border:1px solid #384563;padding:13px;border-radius:14px}.tab.active{background:linear-gradient(130deg,#f6c86b,#d69d42);color:#1b2030;border:0}
+.panel{background:linear-gradient(145deg,#1b243c,#141a2d);border:1px solid #ffffff12;border-radius:21px;padding:18px;margin:13px 0;box-shadow:0 12px 30px #0003}
+h2{color:var(--gold);font-size:18px;margin:0 0 14px}
+input,select{background:#0c1325;color:white;border:1px solid #3b4866;border-radius:12px;padding:12px;font-size:16px;width:100%;min-width:0}
+button{font-family:inherit;font-weight:bold;cursor:pointer;border:0;border-radius:12px;padding:12px}
+.add{background:var(--gold);color:#202337;white-space:nowrap}.row{display:flex;gap:8px}.players{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tag{background:#29344f;padding:8px 12px;border-radius:25px;border:1px solid #44516d}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.score{background:#242e49;border:1px solid #384563;color:#fff;text-align:right;min-height:75px;display:flex;align-items:center;justify-content:space-between}.score b{color:var(--gold);font-size:23px}.score small{display:block;color:var(--muted);font-weight:normal;margin-top:5px}
+.neg{display:flex;gap:8px;margin-top:12px}.neg button{background:#59253b;color:#ffb5c3}
+table{width:100%;border-collapse:collapse}td,th{padding:12px 7px;text-align:center;border-bottom:1px solid #ffffff15}th{color:var(--muted);font-size:13px}td:first-child{text-align:right}.points{color:var(--mint);font-weight:bold;font-size:20px}.secondary{background:#29334e;color:white}.danger{background:#51243a;color:#ffb8c5}.actions{display:flex;gap:8px;flex-wrap:wrap}
+#codePanel{display:none}pre{direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-word;max-height:65vh;overflow:auto;background:#080d18;padding:15px;border-radius:13px;color:#c8e6ff;font-size:12px;border:1px solid #303b56}
+.note{color:var(--muted);font-size:13px;line-height:1.7}
+@media(max-width:430px){body{padding:9px}.panel{padding:14px}.grid{gap:8px}.score{padding:10px;font-size:13px}h1{font-size:25px}}
+</style></head>
+<body><main>
+<header><div class="symbol">♠</div><h1>فِسکورد</h1><p>قطعه‌قطعه • حکم‌حکم | د لوبې امتیازونه</p></header>
+<div class="tabs"><button class="tab active" id="gameTab" onclick="showTab('game')">🎮 لوبه</button><button class="tab" id="codeTab" onclick="showTab('code')">💻 د ویب‌سایټ کوډ</button></div>
+<div id="gamePanel">
+<section class="panel"><h2>👥 لوبغاړي</h2><div class="row"><input id="name" placeholder="د لوبغاړي نوم ولیکه"><button class="add" onclick="add()">＋ اضافه</button></div><div class="players" id="players"></div></section>
+<section class="panel"><h2>➕ امتیاز اضافه کړه</h2><p class="note">لومړی لوبغاړی انتخاب کړه، بیا د امتیاز ډول وټاکه.</p><select id="who"></select><div class="grid" style="margin-top:12px">
+<button class="score" onclick="score(1)"><span>قطعه<small>۱ امتیاز</small></span><b>+1</b></button>
+<button class="score" onclick="score(3)"><span>رنګین قطعه<small>۳ امتیازونه</small></span><b>+3</b></button>
+<button class="score" onclick="score(5)"><span>حکم<small>۵ امتیازونه</small></span><b>+5</b></button>
+<button class="score" onclick="score(10)"><span>رنګین حکم<small>۱۰ امتیازونه</small></span><b>+10</b></button></div>
+<div class="neg"><input type="number" id="minus" placeholder="منفي امتیاز ولیکه"><button onclick="subtract()">− کم کړه</button></div></section>
+<section class="panel"><h2>🏆 د امتیازونو جدول</h2><table><thead><tr><th>درجه 🏆</th><th>لوبغاړی</th><th>ټول امتیاز</th><th>حذف</th></tr></thead><tbody id="table"></tbody></table><p id="empty" class="note">د لوبې پیل لپاره لوبغاړي اضافه کړه.</p></section>
+<section class="panel"><div class="actions"><button class="secondary" onclick="undo()">↶ بېرته</button><button class="danger" onclick="reset()">ټوله لوبه پاکه کړه</button></div></section>
+</div>
+<div class="panel" id="codePanel"><h2>💻 د ویب‌سایټ HTML کوډ</h2><p class="note">دا د همدې ویب‌سایټ اصلي HTML کوډ دی. د کاپي تڼۍ ووهه، بیا یې په HTML فایل یا د ویب‌سایټ جوړولو پروګرام کې وکاروه.</p><button class="add" onclick="copyCode()">📋 کوډ کاپي کړه</button><pre id="codeText">د ویب‌سایټ کوډ د همدې HTML فایل دننه دی. د فایل سرچینه (View Source) کې یې بشپړ کوډ لیدلای شې.</pre></div>
+<footer class="note" style="text-align:center;padding:15px">فِسکورد — د موبایل لپاره جوړ شوی امتیاز ساتونکی</footer>
+</main>
+<script>
+let data=JSON.parse(localStorage.getItem('fiskord_v2')||'[]'),hist=[];
+function persist(){localStorage.setItem('fiskord_v2',JSON.stringify(data));render()}
+function add(){let n=document.getElementById('name').value.trim();if(!n)return;if(data.find(x=>x.name===n)){alert('دا نوم شته.');return}hist.push(JSON.stringify(data));data.push({name:n,score:0});document.getElementById('name').value='';persist()}
+function selected(){let i=Number(document.getElementById('who').value);return data[i]}
+function score(v){let p=selected();if(!p){alert('لومړی لوبغاړی اضافه او انتخاب کړه.');return}hist.push(JSON.stringify(data));p.score+=v;persist()}
+function subtract(){let v=Math.abs(Number(document.getElementById('minus').value)),p=selected();if(!p||!v){alert('لوبغاړی انتخاب کړه او منفي امتیاز ولیکه.');return}hist.push(JSON.stringify(data));p.score-=v;document.getElementById('minus').value='';persist()}
+function del(i){hist.push(JSON.stringify(data));data.splice(i,1);persist()}
+function undo(){if(hist.length){data=JSON.parse(hist.pop());persist()}}
+function reset(){if(confirm('ټول نومونه او امتیازونه پاک کړو؟')){hist.push(JSON.stringify(data));data=[];persist()}}
+function render(){
+  document.getElementById('players').innerHTML=data.map(p=>`<span class="tag">${esc(p.name)} · ${p.score}</span>`).join('');
+  const selectedIndex=document.getElementById('who').value;
+  document.getElementById('who').innerHTML=data.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join('');
+  if(data.length && selectedIndex!=='' && data[Number(selectedIndex)]) document.getElementById('who').value=selectedIndex;
+  const ranked=data.map((p,i)=>({...p,index:i})).sort((a,b)=>b.score-a.score || a.index-b.index);
+  document.getElementById('table').innerHTML=ranked.map((p,position)=>`<tr><td><strong>${position+1}</strong></td><td>${esc(p.name)}</td><td class="points">${p.score}</td><td><button class="secondary" onclick="del(${p.index})">حذف</button></td></tr>`).join('');
+  document.getElementById('empty').style.display=data.length?'none':'block'
+}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showTab(t){document.getElementById('gamePanel').style.display=t==='game'?'block':'none';document.getElementById('codePanel').style.display=t==='code'?'block':'none';document.getElementById('gameTab').classList.toggle('active',t==='game');document.getElementById('codeTab').classList.toggle('active',t==='code')}
+function copyCode(){alert('د دې فایل بشپړ کوډ د HTML فایل په توګه موجود دی. فایل په Code Editor کې پرانیزه او ټول کوډ کاپي کړه.')}
+document.getElementById('name').addEventListener('keydown',e=>{if(e.key==='Enter')add()});render();
+</script></body></html>
